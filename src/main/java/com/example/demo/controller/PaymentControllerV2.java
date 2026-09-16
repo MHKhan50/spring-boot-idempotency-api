@@ -12,7 +12,7 @@ public class PaymentControllerV2 {
     @PostMapping
     public ResponseEntity<Map<String, Object>> processPaymentV2() {
         return ResponseEntity.ok(Map.of(
-            "transactionId", "TXN-" + System.currentTimeMillis(),~
+            "transactionId", "TXN-" + System.currentTimeMillis(),
             "status", "COMPLETED",
             "currency", "GBP",
             "timestamp", Instant.now().toString(),
