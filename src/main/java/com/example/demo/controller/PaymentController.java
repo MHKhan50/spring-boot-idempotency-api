@@ -1,24 +1,21 @@
 package com.example.demo.controller;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.Map;
 
 @RestController
-@RequestMapping("/payments")
+@RequestMapping("/api/v1/payments")
 public class PaymentController {
 
     @PostMapping
-    public ResponseEntity<Map<String, String>> processPayment() {
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(Map.of("status", "SUCCESS", "transactionId", "TXN-998877"));
-    }
-
-    // Testing ke liye jaan-boojh kar exception throw karne wala endpoint
-    @GetMapping("/test-error")
-    public String triggerError() {
-        throw new RuntimeException("Companies House System Error Test!");
+    public ResponseEntity<Map<String, String>> processPaymentV1() {
+        return ResponseEntity.ok()
+                .header("Deprecation", "true")
+                .header("Sunset", "Wed, 11 Nov 2026 00:00:00 GMT")
+                .body(Map.of(
+                    "status", "SUCCESS",
+                    "message", "Payment processed via Legacy V1 API"
+                ));
     }
 }
