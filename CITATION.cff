@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Idempotency API: safe retries for payment requests"
+abstract: "A Spring Boot payments API with race-safe Idempotency-Key handling, payload fingerprints, replayed responses, key expiry, RFC 9457 problem details, integration tests and CI."
+authors:
+  - family-names: Hussain
+    given-names: Muzammal
+    affiliation: "Independent researcher, Glasgow, United Kingdom"
+    orcid: "https://orcid.org/0009-0001-2570-5686"
+version: "1.0.0"
+date-released: "2026-12-24"
+license: MIT
+repository-code: "https://github.com/MHKhan50/spring-boot-idempotency-api"
