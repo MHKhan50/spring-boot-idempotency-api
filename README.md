@@ -74,6 +74,17 @@ Amounts are in minor units (pence, cents), so no rounding is involved.
 reused key with a different body, missing and malformed keys, a key still in progress, replayed validation errors,
 key expiry and cleanup, and eight concurrent retries that must create exactly one payment.
 
+## Limitations
+
+- **Keys are global.** A key is not tied to a client or account, because the demo has no authentication; two
+  clients that pick the same key would collide. A real service scopes keys to the authenticated caller.
+- **In-memory database by default.** H2 keeps keys and payments only while the process runs; use PostgreSQL (or
+  another shared database) for more than one instance or for anything that must survive a restart.
+- **Responses are stored in full** until they expire, so storage grows with traffic and response size.
+- **The cleanup job runs on every instance.** Deleting expired keys twice is harmless, but with many replicas a
+  single scheduler (or a database job) is tidier.
+- No authentication, rate limiting or real payment provider: the payment itself is a database row.
+
 ## Licence
 
 MIT.
